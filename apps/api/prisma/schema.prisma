@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  SUPER_ADMIN
+  SOCIETY_ADMIN
+  RESIDENT
+  SECURITY
+  STAFF
+}
+
+model Society {
+  id        String   @id @default(uuid())
+  name      String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users     User[]
+}
+
+model User {
+  id         String   @id @default(uuid())
+
+  email      String   @unique
+  phone      String?  @unique
+  password   String?
+
+  firstName  String
+  lastName   String?
+
+  role       UserRole
+
+  societyId  String
+  society    Society  @relation(fields: [societyId], references: [id])
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
